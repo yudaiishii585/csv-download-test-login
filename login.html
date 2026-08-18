@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ログイン | ひなた製菓 販売管理システム</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+
+<div class="login-card">
+  <h1>ひなた製菓 販売管理システム</h1>
+  <p class="sub">研修用のダミーサイトです</p>
+
+  <div class="error" id="error" style="display:none;">IDまたはパスワードが違います。</div>
+
+  <form id="login-form">
+    <div class="field">
+      <label for="loginId">ID</label>
+      <input type="text" id="loginId" name="loginId" autocomplete="username">
+    </div>
+    <div class="field">
+      <label for="loginPw">パスワード</label>
+      <input type="password" id="loginPw" name="loginPw" autocomplete="current-password">
+    </div>
+    <button type="submit">ログイン</button>
+  </form>
+
+  <div class="login-hint">
+    研修用のログインです。誰でもこのID・パスワードでログインできます。<br>
+    ID: <code>hinata</code> ／ パスワード: <code>hinata001</code>
+  </div>
+</div>
+
+<script>
+(function () {
+  const VALID_ID = 'hinata';
+  const VALID_PW = 'hinata001';
+
+  const form = document.getElementById('login-form');
+  const error = document.getElementById('error');
+
+  // 既にログイン済みならそのまま業務画面へ
+  if (sessionStorage.getItem('hinata_auth') === '1') {
+    location.replace('index.html');
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = document.getElementById('loginId').value.trim();
+    const pw = document.getElementById('loginPw').value;
+
+    if (id === VALID_ID && pw === VALID_PW) {
+      sessionStorage.setItem('hinata_auth', '1');
+      location.href = 'index.html';
+    } else {
+      error.style.display = '';
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
