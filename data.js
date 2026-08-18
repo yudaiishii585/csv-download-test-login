@@ -45,11 +45,18 @@
     ],
   };
 
-  // FY2025（2025年4月〜2026年3月）
-  const MONTHS = [
-    '2025-04', '2025-05', '2025-06', '2025-07', '2025-08', '2025-09',
-    '2025-10', '2025-11', '2025-12', '2026-01', '2026-02', '2026-03',
-  ];
+  // 2025年4月〜2028年1月
+  function monthRange(startYear, startMonth, endYear, endMonth) {
+    const months = [];
+    let y = startYear, m = startMonth;
+    while (y < endYear || (y === endYear && m <= endMonth)) {
+      months.push(y + '-' + String(m).padStart(2, '0'));
+      m++;
+      if (m > 12) { m = 1; y++; }
+    }
+    return months;
+  }
+  const MONTHS = monthRange(2025, 4, 2028, 1);
 
   // 各月この3日分だけデータがある（1ファイルを見やすい行数に収めるため）
   const DAYS = [5, 15, 25];

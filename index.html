@@ -38,20 +38,7 @@
       <div class="fields">
         <div class="field">
           <label for="month">対象月<span class="req">*</span></label>
-          <select id="month" name="month">
-            <option value="2025-04">2025-04</option>
-            <option value="2025-05">2025-05</option>
-            <option value="2025-06">2025-06</option>
-            <option value="2025-07">2025-07</option>
-            <option value="2025-08">2025-08</option>
-            <option value="2025-09">2025-09</option>
-            <option value="2025-10">2025-10</option>
-            <option value="2025-11">2025-11</option>
-            <option value="2025-12">2025-12</option>
-            <option value="2026-01">2026-01</option>
-            <option value="2026-02">2026-02</option>
-            <option value="2026-03">2026-03</option>
-          </select>
+          <select id="month" name="month"></select>
         </div>
 
         <div class="field">
@@ -125,6 +112,7 @@
   });
 
   const monthEl = $('month');
+  monthEl.innerHTML = SalesData.MONTHS.map((m) => `<option value="${m}">${m}</option>`).join('');
   const categoryEl = $('category');
   const storeEl = $('store');
   const searchBtn = $('search-btn');
